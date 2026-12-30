@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Periodicidad exacta de orden $4$ de $h_{5,7} = (0, 1)$ en $(\mathbb{Z}/7\mathbb{Z})[i]$ (\texttt{period7})}\\[0.5em]
+{\large Teorema \#204 del \'Indice Maestro de MILO (\texttt{period7})}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 30 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+En la investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos, distintos y primitivos con las ocho sumas m\'agicas iguales, el Bloque 1 del C\'odigo \#1 en el Nivel 3 ($N_3$) cierra la barrera m\'odulo $7$ para toda la familia infinita $L = 5^a \cdot 17 \cdot 661$ ($a \ge 1$) reduciendo las potencias gaussianas $(1 + 2i)^{4a}$ mediante el elemento normalizado $h_{5,7} = (0, 1) \in (\Z/7\Z)[i]$ (Teorema \#202). El Teorema \#204 del \'Indice Maestro de MILO (\texttt{period7}) certifica en Lean 4.36.0 + Mathlib la ley exacta de semiper\'iodo $2$ y per\'iodo $4$: $h_{5,7}^2 = (-1, 0) \land h_{5,7}^4 = (1, 0)$. Cuatro motores estructurales certifican la \'orbita completa de orden exacto $4$, la reducci\'on peri\'odica universal $\forall a \in \N,\, h_{5,7}^a = h_{5,7}^{a \bmod 4}$, la reducci\'on con signo $\forall a \in \N,\, h_{5,7}^a = \pm h_{5,7}^{a \bmod 2}$ y la dualidad con $h_{17,7} = (0, 6) = -h_{5,7}$.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados, Nivel 3 ($N_3$), C\'odigo \#1 Bloque 1, cuerpo finito $\mathbb{F}_7[i]$, periodicidad de orden $4$, reducci\'on de fase, Lean 4.36.0, Mathlib.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema abierto del cuadrado m\'agico $3\times 3$ de cuadrados perfectos pide determinar si existen nueve enteros estrictamente positivos y distintos cuyos cuadrados ($+z^2 > 0$, $z \in \Z_{>0}$), dispuestos en una matriz $3\times 3$ primitiva, igualen las ocho sumas m\'agicas. La literatura de referencia —Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome--Yamagishi~\cite{RomeYamagishi2023} y Auel--Singer~\cite{AuelSinger2024}— muestra c\'omo la aritm\'etica en $\Z[i]$ reducida m\'odulo primos inertes $q \equiv 3 \pmod 4$ (como $q = 7$ y $q = 191$) comprime familias infinitas de exponentes en \'orbitas finitas.
+
+En el sistema MILO, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados formalmente. En el Nivel 3 ($N_3$), el Bloque 1 del C\'odigo \#1 (\path{FORMAL_N3/Codigo01_MILO661_Bloque1_Mod7_Normas_Barrera.lean}) normaliza primero los tres factores primos de $L = 5^a \cdot 17 \cdot 661$ en $\mathbb{F}_7[i]$ (Teorema \#202, \texttt{normalized7}): $h_{5,7} = (0, 1)$, $h_{17,7} = (0, 6)$ y $h_{r,7} = (0, 1)$. A continuaci\'on, el Teorema \#204 (\texttt{period7}) fija el per\'iodo exacto $4$ y el semiper\'iodo $-1$ de $h_{5,7}$, colapsando todo $a \in \N$ a solo dos clases con signo.
+
+\medskip
+\noindent\textbf{Enunciado formal (Teorema \#204 de MILO, \texttt{period7}).}
+\emph{En el cuerpo finito $\mathbb{F}_7[i] = (\Z/7\Z)^2$ con producto $\mathrm{gm}((a,b),(c,d)) = (ac - bd,\, ad + bc)$ y elemento $h_{5,7} = (0, 1)$, se cumple}
+\[
+h_{5,7}^2 = (-1, 0) \;\land\; h_{5,7}^4 = (1, 0).
+\]
+\emph{En consecuencia (Motores 2 y 3), para todo exponente natural $a \in \N$, $h_{5,7}^a = h_{5,7}^{a \bmod 4}$ y $h_{5,7}^a \in \{h_{5,7}^{a \bmod 2},\; -h_{5,7}^{a \bmod 2}\}$.}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Este resultado certifica incondicionalmente la periodicidad de orden $4$ de $h_{5,7}$ en $\mathbb{F}_7[i]$ y la reducci\'on universal de fase para todo $a \in \N$. No cierra por s\'i solo las dem\'as ramas de $5^a \cdot 17 \cdot 661$, el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{\'Orbita completa en $\mathbb{F}_7[i]$, reducci\'on de fase y dualidad con $h_{17,7}$}
+
+Dado que $7 \equiv 3 \pmod 4$, $-1$ no es residuo cuadr\'atico m\'odulo $7$, por lo que $\mathbb{F}_7[i] \cong \mathbb{F}_{49}$ es un cuerpo finito de $49$ elementos. El grupo de elementos de norma unitaria $u^2 + v^2 = 1$ tiene orden $7 + 1 = 8$. En particular, el elemento normalizado $h_{5,7} = (0, 1) = i$ genera el subgrupo de las cuatro ra\'ices cuartas de la unidad $\{1, i, -1, -i\}$ (Motor 1, Tabla~1):
+\begin{align*}
+h_{5,7}^0 &= (1, 0), & h_{5,7}^1 &= (0, 1), & h_{5,7}^2 &= (-1, 0) = (6, 0),\\
+h_{5,7}^3 &= (0, -1) = (0, 6), & h_{5,7}^4 &= (1, 0).
+\end{align*}
+El Teorema \#204 recoge exactamente las dos relaciones que gobiernan la reducci\'on de exponentes arbitrarios $a \in \N$:
+\begin{enumerate}
+\item \textbf{Per\'iodo exacto $4$ (Motor 2):} escribiendo $a = 4(a/4) + (a \bmod 4)$, la asociatividad de $\mathrm{gm}$ da $h_{5,7}^a = (h_{5,7}^4)^{a/4} h_{5,7}^{a \bmod 4} = (1, 0)^{a/4} h_{5,7}^{a \bmod 4} = h_{5,7}^{a \bmod 4}$.
+\item \textbf{Semiper\'iodo con signo $2$ (Motor 3):} como $a \bmod 4 \in \{a \bmod 2,\; (a \bmod 2) + 2\}$ y $h_{5,7}^2 = (-1, 0)$, multiplicar por $h_{5,7}^2$ \'unicamente invierte el signo de ambas coordenadas ($\mathrm{gn}(u, v) = (-u, -v)$). As\'i, hasta signo global, las infinitas potencias $h_{5,7}^a$ ($a \in \N$) colapsan a solo dos elementos: $(1, 0)$ si $a$ es par y $(0, 1)$ si $a$ es impar.
+\item \textbf{Dualidad con $h_{17,7}$ (Motor 4):} el segundo factor $h_{17,7} = (0, 6) = -i = h_{5,7}^3$ es el inverso multiplicativo exacto de $h_{5,7}$ ($h_{5,7} \cdot h_{17,7} = (1, 0)$) y comparte el mismo semiper\'iodo $h_{17,7}^2 = (-1, 0)$ y per\'iodo $h_{17,7}^4 = (1, 0)$.
+\end{enumerate}
+
+\begin{center}
+\tablacaption{Tabla 1: \'Orbita completa de orden $4$ de $h_{5,7} = (0, 1)$ y de su inverso $h_{17,7} = (0, 6)$ en $\mathbb{F}_7[i]$.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrllrl}
+\hline
+$k = a \bmod 4$ & $a \bmod 2$ & $h_{5,7}^k$ & $h_{17,7}^k$ & Norma & Signo respecto a $k \bmod 2$ \\
+\hline
+0 & 0 & $(1, 0)$ & $(1, 0)$ & 1 & $+h_{5,7}^0$ \\
+1 & 1 & $(0, 1)$ & $(0, 6)$ & 1 & $+h_{5,7}^1$ \\
+2 & 0 & $(6, 0) = (-1, 0)$ & $(6, 0)$ & 1 & $-h_{5,7}^0$ (\texttt{period7.1}) \\
+3 & 1 & $(0, 6) = (0, -1)$ & $(0, 1)$ & 1 & $-h_{5,7}^1$ \\
+4 & 0 & $(1, 0)$ & $(1, 0)$ & 1 & Identidad (\texttt{period7.2}) \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Conexi\'on con el Teorema \#202 (\texttt{normalized7}) y el m\'odulo $191$}
+
+El elemento $h_{5,7} = (0, 1)$ del Teorema \#204 proviene directamente de la normalizaci\'on del Teorema \#202 (\texttt{normalized7}): como $(1 + 2i)^4 = -7 - 24i \equiv (0, 4) \pmod 7$ y $25 \equiv 4 \pmod 7$, dividir por la norma $25$ entrega exactamente $h_{5,7} = (0, 1) \in \mathbb{F}_7[i]$. De modo an\'alogo, $(1 + 4i)^4 \equiv (0, 5) \pmod 7$ y $289 \equiv 2 \pmod 7$ dan $h_{17,7} = (0, 6) = -h_{5,7}$, y $(6 + 25i)^4 \equiv (0, 2) \pmod 7$ con $661^2 \equiv 2 \pmod 7$ dan $h_{r,7} = (0, 1) = h_{5,7}$.
+
+En paralelo, el segundo m\'odulo inerte del C\'odigo \#1 Bloque 1 es $q = 191 \equiv 3 \pmod 4$ (Teorema \#203, \texttt{normalized191}), donde $h_{5,191} = (15, 106)$ tiene semiper\'iodo $8$ y per\'iodo exacto $16$ (\texttt{period191}). La comparaci\'on entre ambos m\'odulos —per\'iodo $4$ en $\mathbb{F}_7[i]$ frente a per\'iodo $16$ en $\mathbb{F}_{191}[i]$— ilustra el mecanismo de compresi\'on modular de MILO sobre la familia infinita $L = 5^a \cdot 17 \cdot 661$: todo exponente $a \in \N$ se colapsa en finitos casos exactos certificados sin fuerza bruta.
+
+\begin{center}
+\tablacaption{Tabla 2: Comparativa estructural entre las reducciones peri\'odicas en $\mathbb{F}_7[i]$ (\#204) y $\mathbb{F}_{191}[i]$ (\texttt{period191}).}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrl}
+\hline
+M\'odulo inerte & Generador $h_5$ & Semiper\'iodo & Per\'iodo & Clases con signo & Teorema en MILO \\
+\hline
+$q = 7 \equiv 3\,(4)$   & $(0, 1)$     & 2 &  4 & 2 ($a \bmod 2$) & \textbf{\#204 (\texttt{period7})} \\
+$q = 191 \equiv 3\,(4)$ & $(15, 106)$  & 8 & 16 & 8 ($a \bmod 8$) & \#205 (\texttt{period191}) \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Impacto en la barrera m\'odulo $7$ de la familia $L = 5^a \cdot 17 \cdot 661$}
+
+En \path{Codigo01_MILO661_Bloque1_Mod7_Normas_Barrera.lean}, el Teorema \#204 constituye el puente que convierte el par\'ametro infinito $a \in \N$ en un problema finito de paridad ($a \bmod 2 \in \{0, 1\}$). En efecto, como las normas y residuos cuadr\'aticos m\'odulo $7$ son invariantes bajo un cambio de signo global $\mathrm{gn}(u, v) = (-u, -v)$, la reducci\'on \texttt{phase7\_signed} (Motor 3) elimina de un solo golpe la dependencia de $a$ sobre todo $\N$ y fija que el producto normalizado $h_{5,7}^a \cdot h_{17,7} \cdot h_{r,7}$ pertenece siempre a $\{\pm (1, 0), \pm (0, 1)\}$, donde una de las dos coordenadas es nula m\'odulo $7$, activando la barrera m\'odulo $7$ para la familia infinita $5^a \cdot 17 \cdot 661$.
+
+Desde el punto de vista de la verificaci\'on formal en Lean 4.36.0 + Mathlib, las seis declaraciones del paquete (el Teorema \#204, sus cuatro motores y el Teorema Maestro) prescinden por completo de \texttt{Classical.choice}, dependiendo \'unicamente de los axiomas constructivos \texttt{[propext, Quot.sound]} y compilando en pocos segundos con los imports m\'inimos \path{Mathlib.Data.ZMod.Basic} y \path{Mathlib.Tactic.Ring}. Esta compacidad asegura la m\'axima transparencia y reproducibilidad del cimiento m\'odulo $7$ dentro del C\'odigo \#1 Bloque 1.
+
+M\'as concretamente, los dos lemas auxiliares \texttt{gp\_add} y \texttt{gp\_mul} demostrados por inducci\'on estructural sobre $\N$ en \path{Teorema204Period7Mod7Verificado.lean} son v\'alidos sobre cualquier anillo conmutativo $R$, por lo que la maquinaria de reducci\'on peri\'odica del Motor 2 (\path{motor2_reduccion_fase_mod4}) y de reducci\'on con signo del Motor 3 (\path{motor3_reduccion_con_signo_mod2}) se transfiere de manera inmediata a cualquier m\'odulo inerte $q \equiv 3 \pmod 4$, comenzando por $q = 191$ (per\'iodo $16$, semiper\'iodo $8$) y continuando hacia todos los m\'odulos de cribado de las familias infinitas $L = 5^a \cdot 17 \cdot r$ en el Nivel 3.
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+Los dos m\'odulos Lean~4 del paquete compilan en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}) usando \'unicamente los imports focalizados \path{Mathlib.Data.ZMod.Basic} y \path{Mathlib.Tactic.Ring}, logrando \texttt{EXIT\_CODE = 0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide} y solo axiomas est\'andar (Tabla~3). La auditor\'ia en SymPy confirm\'o la \'orbita completa de orden $4$, el producto $h_{5,7} \cdot h_{17,7} = (1, 0)$ y la periodicidad para todo $0 \le a \le 100$.
+
+\begin{center}
+\tablacaption{Tabla 3: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.4cm}p{4.1cm}}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas \\
+\hline
+\path{teorema_204_period7} & Teorema \#204: $h_{5,7}^2 = (-1,0) \land h_{5,7}^4 = (1,0)$ & \texttt{[propext, Quot.sound]} \\
+\path{motor1_orbita_orden_4} & \'Orbita completa de orden exacto $4$ & \texttt{[propext, Quot.sound]} \\
+\path{motor2_reduccion_fase_mod4} & Reducci\'on $\forall a \in \N,\, h_{5,7}^a = h_{5,7}^{a \bmod 4}$ & \texttt{[propext, Quot.sound]} \\
+\path{motor3_reduccion_con_signo_mod2} & Reducci\'on con signo $\bmod 2$ & \texttt{[propext, Quot.sound]} \\
+\path{motor4_dualidad_h17_7} & Dualidad exacta $h_{5,7} \cdot h_{17,7} = (1, 0)$ & \texttt{[propext, Quot.sound]} \\
+\path{teorema_maestro_204} & Conjunci\'on maestra certificada & \texttt{[propext, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} J.~Cain, \emph{Gaussian integers and magic squares of squares}, manuscrito t\'ecnico (2019).
+\bibitem{RomeYamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares problem}, preprint (2023).
+\bibitem{AuelSinger2024} A.~Auel y S.~Singer, \emph{Arithmetic geometry of magic squares of squares}, preprint (2024).
+\bibitem{MILO01B1} Proyecto MILO, \emph{C\'odigo \#1 Bloque 1 — Barrera m\'odulo $7$}, archivo \path{FORMAL_N3/Codigo01_MILO661_Bloque1_Mod7_Normas_Barrera.lean}, l\'inea 92 (2026).
+\bibitem{Demo204} G.~A.~Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#204 de MILO (\texttt{period7})}, documento adjunto \path{Demostracion_Completa_Teorema_204.pdf} (2026).
+\end{thebibliography}
+
+\end{document}

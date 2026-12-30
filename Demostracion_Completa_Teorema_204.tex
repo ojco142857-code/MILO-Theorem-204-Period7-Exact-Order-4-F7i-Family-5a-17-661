@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on completa del Teorema \#204 de MILO (\texttt{period7})}\\[0.5em]
+{\large Semiper\'iodo $2$, per\'iodo exacto $4$ y reducci\'on universal de fase en $(\mathbb{Z}/7\mathbb{Z})[i]$}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 30 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento desarrolla la demostraci\'on paso a paso, autocontenida y verificada en Lean 4.36.0 + Mathlib del Teorema \#204 del \'Indice Maestro de MILO (\texttt{period7}), procedente de \path{FORMAL_N3/Codigo01_MILO661_Bloque1_Mod7_Normas_Barrera.lean} (l\'inea 92), dentro de la investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \Z_{>0}$), distintos y primitivos con las ocho sumas m\'agicas iguales.
+
+Tras la normalizaci\'on del Teorema \#202 (\texttt{normalized7}), donde los tres primos de $L = 5^a \cdot 17 \cdot 661$ se proyectan a $h_{5,7} = (0, 1)$, $h_{17,7} = (0, 6)$ y $h_{r,7} = (0, 1)$ en $\mathbb{F}_7[i]$, el Teorema \#204 fija la ley peri\'odica exacta que permite reducir cualquier exponente arbitrario $a \in \N$.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#204 y motores estructurales.}
+\begin{enumerate}
+\item \textbf{(Teorema \#204, \texttt{period7})} En $\mathbb{F}_7[i]$, $h_{5,7}^2 = (-1, 0)$ y $h_{5,7}^4 = (1, 0)$.
+\item \textbf{(Motor 1)} \'Orbita completa de orden exacto $4$: $h_{5,7}^0 = (1,0)$, $h_{5,7}^1 = (0,1)$, $h_{5,7}^2 = (-1,0)$, $h_{5,7}^3 = (0,-1)$, $h_{5,7}^4 = (1,0)$, con $h_{5,7}^1, h_{5,7}^2 \neq (1,0)$.
+\item \textbf{(Motor 2)} Reducci\'on peri\'odica universal: $\forall a \in \N,\; h_{5,7}^a = h_{5,7}^{a \bmod 4}$.
+\item \textbf{(Motor 3)} Reducci\'on con signo m\'odulo $2$: $\forall a \in \N,\; h_{5,7}^a = h_{5,7}^{a \bmod 2} \lor h_{5,7}^a = \mathrm{gn}(h_{5,7}^{a \bmod 2})$.
+\item \textbf{(Motor 4)} Dualidad con $h_{17,7} = (0, 6) = -h_{5,7}$: $h_{5,7} \cdot h_{17,7} = (1, 0)$, $h_{17,7}^2 = (-1, 0)$ y $h_{17,7}^4 = (1, 0)$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+La demostraci\'on certifica incondicionalmente la periodicidad exacta de $h_{5,7}$ en $\mathbb{F}_7[i]$ y su reducci\'on universal de fases. No cierra por s\'i sola las dem\'as ramas de $5^a \cdot 17 \cdot 661$, el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: C\'alculo directo de la \'orbita de orden $4$ en $\mathbb{F}_7[i]$ (Teorema \#204 y Motor 1)}
+
+Por definici\'on recursiva $\mathrm{gp}(z, 0) = (1, 0)$ y $\mathrm{gp}(z, n+1) = \mathrm{gm}(\mathrm{gp}(z, n), z)$ con $\mathrm{gm}((a,b),(c,d)) = (ac - bd,\, ad + bc)$ en $\Z/7\Z$:
+\begin{align*}
+h_{5,7}^0 &= (1, 0),\\
+h_{5,7}^1 &= \mathrm{gm}((1, 0), (0, 1)) = (0, 1),\\
+h_{5,7}^2 &= \mathrm{gm}((0, 1), (0, 1)) = (0 \cdot 0 - 1 \cdot 1,\; 0 \cdot 1 + 1 \cdot 0) = (-1, 0) = (6, 0),\\
+h_{5,7}^3 &= \mathrm{gm}((-1, 0), (0, 1)) = (0, -1) = (0, 6),\\
+h_{5,7}^4 &= \mathrm{gm}((0, -1), (0, 1)) = (1, 0).
+\end{align*}
+Como $h_{5,7}^1 = (0, 1) \neq (1, 0)$ y $h_{5,7}^2 = (6, 0) \neq (1, 0)$ en $(\Z/7\Z)^2$, los divisores propios $1$ y $2$ de $4$ quedan descartados, certificando simult\'aneamente el Teorema \#204 y que el orden multiplicativo de $h_{5,7}$ es exactamente $4$ (Motor 1).
+
+\section{Paso 2: Leyes de exponentes y reducci\'on peri\'odica universal $\bmod 4$ (Motor 2)}
+
+Para elevar la igualdad finita $h_{5,7}^4 = (1, 0)$ a todo exponente $a \in \N$, demostramos tres lemas estructurales sobre cualquier anillo conmutativo $R$:
+\begin{enumerate}
+\item \textbf{Asociatividad (\texttt{gm\_assoc}):} expandiendo coordenadas, $\mathrm{gm}(\mathrm{gm}(a, b), c) = \mathrm{gm}(a, \mathrm{gm}(b, c))$ por \texttt{ring}.
+\item \textbf{Aditividad de exponentes (\texttt{gp\_add}):} por inducci\'on sobre $b \in \N$, $\mathrm{gp}(z, a + b) = \mathrm{gm}(\mathrm{gp}(z, a), \mathrm{gp}(z, b))$.
+\item \textbf{Multiplicatividad de exponentes (\texttt{gp\_mul}):} por inducci\'on sobre $b \in \N$, $\mathrm{gp}(z, a \cdot b) = \mathrm{gp}(\mathrm{gp}(z, a), b)$.
+\end{enumerate}
+Dado cualquier $a \in \N$, la divisi\'on euclidiana $a = 4(a/4) + (a \bmod 4)$ produce:
+\begin{align*}
+h_{5,7}^a &= \mathrm{gm}(\mathrm{gp}(h_{5,7}^4, a/4),\; h_{5,7}^{a \bmod 4})\\
+&= \mathrm{gm}(\mathrm{gp}((1, 0), a/4),\; h_{5,7}^{a \bmod 4}) = \mathrm{gm}((1, 0),\; h_{5,7}^{a \bmod 4}) = h_{5,7}^{a \bmod 4},
+\end{align*}
+demostrando incondicionalmente el Motor 2 para todo $a \in \N$.
+
+\section{Paso 3: Reducci\'on con signo m\'odulo $2$ y dualidad con $h_{17,7}$ (Motores 3 y 4)}
+
+Para todo $a \in \N$, el resto $a \bmod 4 \in \{0, 1, 2, 3\}$ satisface exactamente una de dos igualdades: $a \bmod 4 = a \bmod 2$ (si $a \bmod 4 \in \{0, 1\}$) o $a \bmod 4 = (a \bmod 2) + 2$ (si $a \bmod 4 \in \{2, 3\}$).
+\begin{itemize}
+\item En el primer caso, el Motor 2 da directamente $h_{5,7}^a = h_{5,7}^{a \bmod 2}$.
+\item En el segundo caso, usando \texttt{gp\_add} y \texttt{period7.1} ($h_{5,7}^2 = (-1, 0)$), para $(u, v) = h_{5,7}^{a \bmod 2}$ obtenemos
+\[
+h_{5,7}^a = \mathrm{gm}((u, v), (-1, 0)) = (-u, -v) = \mathrm{gn}(h_{5,7}^{a \bmod 2}),
+\]
+probando el Motor 3.
+\end{itemize}
+Finalmente, para $h_{17,7} = (0, 6) = (0, -1)$ en $\mathbb{F}_7[i]$, el producto $\mathrm{gm}((0, 1), (0, 6)) = (-6, 0) = (1, 0)$ confirma que $h_{17,7} = h_{5,7}^{-1}$, luego $h_{17,7}^2 = (-1, 0)$ y $h_{17,7}^4 = (1, 0)$ (Motor 4, Tabla~1).
+
+\begin{center}
+\tablacaption{Tabla 1: Verificaci\'on completa de la reducci\'on $a \mapsto a \bmod 4 \mapsto \pm(a \bmod 2)$ para $h_{5,7}$ y $h_{17,7}$.}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrll}
+\hline
+$a \bmod 4$ & $a \bmod 2$ & $h_{5,7}^a$ & $h_{17,7}^a$ & $h_{5,7}^a \cdot h_{17,7}$ & Forma en Motor 3 \\
+\hline
+0 & 0 & $(1, 0)$ & $(1, 0)$ & $(0, 6)$ & $+h_{5,7}^0 = +(1, 0)$ \\
+1 & 1 & $(0, 1)$ & $(0, 6)$ & $(1, 0)$ & $+h_{5,7}^1 = +(0, 1)$ \\
+2 & 0 & $(6, 0)$ & $(6, 0)$ & $(0, 1)$ & $-h_{5,7}^0 = -(1, 0)$ \\
+3 & 1 & $(0, 6)$ & $(0, 1)$ & $(6, 0)$ & $-h_{5,7}^1 = -(0, 1)$ \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Paso 4: Estructura del grupo unitario de orden $8$ en $\mathbb{F}_7[i]$ y contraste con $\mathbb{F}_{191}[i]$}
+
+Dado que $7 \equiv 3 \pmod 4$, el anillo cociente $\mathbb{F}_7[i] = (\Z/7\Z)[i]$ es un cuerpo finito de $7^2 = 49$ elementos, cuyo grupo multiplicativo $\mathbb{F}_{49}^\times$ es c\'iclico de orden $48$. La aplicaci\'on norma $N : \mathbb{F}_{49}^\times \to \mathbb{F}_7^\times$, definida por $N(u, v) = u^2 + v^2$, es un homomorfismo sobreyectivo de grupos cuyo n\'ucleo $U_7 = \{z \in \mathbb{F}_7[i] : N(z) = 1\}$ tiene orden exacto $48 / 6 = 8$. La Tabla~2 enumera los $8$ elementos de $U_7$ y muestra c\'omo $h_{5,7} = (0, 1)$ y $h_{17,7} = (0, 6)$ generan exactamente el subgrupo de orden $4$ de los elementos sobre los ejes coordenados.
+
+\begin{center}
+\tablacaption{Tabla 2: Los $8$ elementos del grupo unitario $U_7 = \{u^2 + v^2 \equiv 1 \pmod 7\}$ en $\mathbb{F}_7[i]$.}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrl}
+\hline
+Elemento $(u, v)$ & $u^2 + v^2 \bmod 7$ & Orden en $U_7$ & Pertenencia a $\langle h_{5,7} \rangle$ \\
+\hline
+$(1, 0)$ & $1 + 0 = 1$ & 1 & S\'i ($h_{5,7}^0 = h_{5,7}^4$) \\
+$(6, 0)$ & $1 + 0 = 1$ & 2 & S\'i ($h_{5,7}^2 = (-1, 0)$) \\
+$(0, 1)$ & $0 + 1 = 1$ & 4 & S\'i ($h_{5,7}^1$) \\
+$(0, 6)$ & $0 + 1 = 1$ & 4 & S\'i ($h_{5,7}^3 = h_{17,7}$) \\
+$(2, 2),\; (2, 5),\; (5, 2),\; (5, 5)$ & $4 + 4 \equiv 1$ & 8 & Generadores de $U_7$ fuera de $\langle h_{5,7} \rangle$ \\
+\hline
+\end{tabular}}
+\end{center}
+
+Dentro de \path{Codigo01_MILO661_Bloque1_Mod7_Normas_Barrera.lean}, el Teorema \#204 (\texttt{period7}) act\'ua en paralelo con \texttt{period191} ($h_{5,191}^8 = (-1, 0) \land h_{5,191}^{16} = (1, 0)$): mientras el m\'odulo $7$ colapsa $a \in \N$ en $2$ clases con signo (per\'iodo $4$), el m\'odulo $191$ lo colapsa en $8$ clases con signo (per\'iodo $16$). Juntos, ambos m\'odulos inertes ($7, 191 \equiv 3 \pmod 4$) proporcionan la reducci\'on finita exacta de la familia infinita $L = 5^a \cdot 17 \cdot 661$.
+
+\section{Paso 5: Aplicaci\'on directa al producto $h_{5,7}^a \cdot h_{17,7} \cdot h_{r,7}$ para todo $a \in \mathbb{N}$}
+
+Como consecuencia inmediata de los Pasos 1--4 y de la normalizaci\'on $h_{5,7} = (0, 1)$, $h_{17,7} = (0, 6) = h_{5,7}^{-1}$ y $h_{r,7} = (0, 1) = h_{5,7}$ (Teorema \#202), el producto normalizado que gobierna las cuatro ramas de signo de la familia $L = 5^a \cdot 17 \cdot 661$ en $\mathbb{F}_7[i]$ se eval\'ua de forma cerrada para todo $a \in \N$:
+\[
+h_{5,7}^a \cdot h_{17,7} \cdot h_{r,7} = h_{5,7}^a \cdot h_{5,7}^{-1} \cdot h_{5,7} = h_{5,7}^a = h_{5,7}^{a \bmod 4} \in \{(1, 0),\; (0, 1),\; (-1, 0),\; (0, -1)\}.
+\]
+En particular:
+\begin{itemize}
+\item Si $a$ es par ($a \equiv 0, 2 \pmod 4$), entonces $h_{5,7}^a = \pm (1, 0)$, por lo que la componente imaginaria se anula m\'odulo $7$.
+\item Si $a$ es impar ($a \equiv 1, 3 \pmod 4$), entonces $h_{5,7}^a = \pm (0, 1)$, por lo que la componente real se anula m\'odulo $7$.
+\end{itemize}
+En ambos casos, el producto entero sin normalizar tiene siempre una coordenada divisible por $7$, lo que constituye el motor exacto de la barrera m\'odulo $7$ del C\'odigo \#1 Bloque 1. Asimismo, al cambiar el signo de cualquier primo ($h_{17,7} \leftrightarrow \overline{h_{17,7}} = h_{5,7}$ o $h_{r,7} \leftrightarrow \overline{h_{r,7}} = h_{17,7}$), el exponente de $h_{5,7}$ simplemente se desplaza en $\pm 2$, manteniendo intacta la pertenencia al subgrupo de orden $4$ generado por $h_{5,7}$.
+
+\section{Paso 6: Evaluaci\'on expl\'icita de las cuatro ramas de signo en $L = 5^a \cdot 17 \cdot 661$}
+
+Para completar la conexi\'on con la barrera m\'odulo $7$ del C\'odigo \#1 Bloque 1, evaluamos expl\'icitamente el producto $h_{5,7}^a \cdot h_{17,7}^{\varepsilon_{17}} \cdot h_{r,7}^{\varepsilon_r}$ para las cuatro elecciones de signos $(\varepsilon_{17}, \varepsilon_r) \in \{+1, -1\}^2$, recordando que en $\mathbb{F}_7[i]$ el conjugado coincide con el inverso ($\overline{h_{5,7}} = h_{17,7} = h_{5,7}^3$):
+\begin{itemize}
+\item $(+1, +1)$: $h_{5,7}^a \cdot h_{5,7}^3 \cdot h_{5,7} = h_{5,7}^{a + 4} = h_{5,7}^a = h_{5,7}^{a \bmod 4}$.
+\item $(+1, -1)$: $h_{5,7}^a \cdot h_{5,7}^3 \cdot h_{5,7}^3 = h_{5,7}^{a + 6} = -h_{5,7}^a$.
+\item $(-1, +1)$: $h_{5,7}^a \cdot h_{5,7} \cdot h_{5,7} = h_{5,7}^{a + 2} = -h_{5,7}^a$.
+\item $(-1, -1)$: $h_{5,7}^a \cdot h_{5,7} \cdot h_{5,7}^3 = h_{5,7}^{a + 4} = h_{5,7}^a$.
+\end{itemize}
+En las cuatro combinaciones de signo, el resultado es siempre $\pm h_{5,7}^{a \bmod 2}$, lo que confirma que la reducci\'on de fase del Teorema \#204 y del Motor 3 domina simult\'aneamente todas las ramas de la familia infinita $5^a \cdot 17 \cdot 661$ m\'odulo $7$.
+
+Para mayor claridad, la Tabla~3 sintetiza los valores exactos de $h_{5,7}^a \cdot h_{17,7}^{\varepsilon_{17}} \cdot h_{r,7}^{\varepsilon_r}$ en funci\'on de la paridad de $a$ y de las cuatro elecciones de signo:
+
+\begin{center}
+\tablacaption{Tabla 3: Evaluaci\'on cerrada de las cuatro ramas de signo de $L = 5^a \cdot 17 \cdot 661$ en $\mathbb{F}_7[i]$.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrll}
+\hline
+$(\varepsilon_{17}, \varepsilon_r)$ & $a$ par ($0, 2 \bmod 4$) & $a$ impar ($1, 3 \bmod 4$) & Coordenada nula mod $7$ \\
+\hline
+$(+1, +1)$ & $\pm(1, 0)$ & $\pm(0, 1)$ & Imaginaria ($a$ par) / Real ($a$ impar) \\
+$(+1, -1)$ & $\mp(1, 0)$ & $\mp(0, 1)$ & Imaginaria ($a$ par) / Real ($a$ impar) \\
+$(-1, +1)$ & $\mp(1, 0)$ & $\mp(0, 1)$ & Imaginaria ($a$ par) / Real ($a$ impar) \\
+$(-1, -1)$ & $\pm(1, 0)$ & $\pm(0, 1)$ & Imaginaria ($a$ par) / Real ($a$ impar) \\
+\hline
+\end{tabular}}
+\end{center}
+
+Esta tabla muestra adem\'as por qu\'e el factor $7$ act\'ua de manera uniforme sobre toda la progresi\'on infinita de exponentes $a \ge 1$: sin importar cu\'an grande sea $a$, el residuo de $(1 + 2i)^{4a} (1 + 4i)^{\pm 4} (6 + 25i)^{\pm 4}$ m\'odulo $7$ queda encerrado en los cuatro puntos de los ejes coordenados $\{(1, 0), (6, 0), (0, 1), (0, 6)\}$ tras normalizar por la norma entera $25^a \cdot 289 \cdot 436{,}921$, que es invertible m\'odulo $7$ porque $7 \nmid 5 \cdot 17 \cdot 661$. En consecuencia, la congruencia m\'odulo $7$ nunca se debilita al crecer el exponente $a$.
+
+\section{Paso 7: Auditor\'ia SymPy y correspondencia formal en Lean 4.36.0}
+
+La auditor\'ia independiente en SymPy confirm\'o la \'orbita completa de orden $4$, el grupo unitario $U_7$ de la Tabla~2, el producto $h_{5,7} \cdot h_{17,7} = (1, 0)$ y la validez de las reducciones $\bmod 4$ y $\pm \bmod 2$ para todo $0 \le a \le 100$.
+
+El paquete formal consta del extracto puro y del m\'odulo verificado detallados en la Tabla~4, compilados en serie en Lean 4.36.0 + Mathlib (\texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide}).
+
+\begin{center}
+\tablacaption{Tabla 4: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.4cm}p{4.1cm}}
+\hline
+Declaraci\'on Lean 4 & Rol en la demostraci\'on & Axiomas \\
+\hline
+\path{teorema_204_period7} & Paso 1: Teorema \#204 (\texttt{period7}) & \texttt{[propext, Quot.sound]} \\
+\path{motor1_orbita_orden_4} & Paso 1: \'orbita de orden exacto $4$ & \texttt{[propext, Quot.sound]} \\
+\path{motor2_reduccion_fase_mod4} & Paso 2: reducci\'on universal $\bmod 4$ & \texttt{[propext, Quot.sound]} \\
+\path{motor3_reduccion_con_signo_mod2} & Paso 3: reducci\'on con signo $\bmod 2$ & \texttt{[propext, Quot.sound]} \\
+\path{motor4_dualidad_h17_7} & Paso 3: dualidad con $h_{17,7}$ & \texttt{[propext, Quot.sound]} \\
+\path{teorema_maestro_204} & Conjunci\'on maestra certificada & \texttt{[propext, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\noindent\textbf{Cierre honesto.}
+Queda completamente demostrado y certificado en Lean 4.36.0 + Mathlib y SymPy el Teorema \#204 (\texttt{period7}) junto con sus cuatro motores estructurales: la \'orbita completa de orden exacto $4$ (Motor 1), la reducci\'on peri\'odica universal $\bmod 4$ para todo $a \in \N$ (Motor 2), la reducci\'on con signo $\bmod 2$ (Motor 3) y la dualidad exacta con el inverso $h_{17,7} = (0, 6)$ (Motor 4).
+
+Desde el punto de vista estructural dentro de la familia infinita $L = 5^a \cdot 17 \cdot 661$, el Teorema \#204 demuestra que el exponente arbitrario $a \in \N$ queda reducido exactamente a su paridad $a \bmod 2$ salvo signo en $\mathbb{F}_7[i]$, con las cuatro ramas de signo $(\varepsilon_{17}, \varepsilon_r) \in \{+1, -1\}^2$ encerradas en el mismo subgrupo de orden $4$ de los ejes coordenados $\{(1,0), (6,0), (0,1), (0,6)\}$. Este colapso algebraico elimina toda dependencia del tama\~no de $a$ en la barrera m\'odulo $7$ del C\'odigo \#1 Bloque 1.
+
+Desde el punto de vista de la reproducibilidad formal en MILO, el paquete compila en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}) usando \'unicamente los imports focalizados \path{Mathlib.Data.ZMod.Basic} y \path{Mathlib.Tactic.Ring}, con \texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y sin \texttt{Classical.choice} (\texttt{[propext, Quot.sound]} en todas las declaraciones). El cierre global de $N_3$ y la resoluci\'on del problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$ permanecen abiertos fuera de este teorema individual.
+
+\end{document}

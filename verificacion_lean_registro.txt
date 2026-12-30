@@ -1,0 +1,16 @@
+=== REGISTRO DE COMPILACION LEAN 4.36.0 + MATHLIB ===
+Paquete: 181_Teorema_204_Period7_Mod7_Familia_661
+Fecha: 2026-12-30 (America/Bogota)
+Toolchain: leanprover/lean4:v4.36.0
+Modo: serie (LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0)
+
+Salida exacta de compilacion:
+=== 181_Teorema_204_Period7_Mod7_Familia_661 ===
+Teorema204Period7Mod7_EXIT_1=0
+'Teorema204Period7Mod7Verificado.teorema_204_period7' depends on axioms: [propext, Quot.sound]
+'Teorema204Period7Mod7Verificado.motor1_orbita_orden_4' depends on axioms: [propext, Quot.sound]
+'Teorema204Period7Mod7Verificado.motor2_reduccion_fase_mod4' depends on axioms: [propext, Quot.sound]
+'Teorema204Period7Mod7Verificado.motor3_reduccion_con_signo_mod2' depends on axioms: [propext, Quot.sound]
+'Teorema204Period7Mod7Verificado.motor4_dualidad_h17_7' depends on axioms: [propext, Quot.sound]
+'Teorema204Period7Mod7Verificado.teorema_maestro_204' depends on axioms: [propext, Quot.sound]
+Teorema204Period7Mod7_EXIT_2=0
